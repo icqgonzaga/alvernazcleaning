@@ -21,6 +21,13 @@ label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;
 .lvl span{display:flex;align-items:center;justify-content:center;height:46px;border:1px solid #B9AE98;border-radius:8px;background:#FFFDF8;font-size:16px;font-weight:600}
 .lvl input:checked+span{background:#2E3A2B;color:#EDE7DB;border-color:#2E3A2B}
 .lvl input:focus-visible+span{outline:2px solid #6A6A53;outline-offset:2px}
+.hdr-menu{display:none}
+.hdr-menu summary{list-style:none;box-sizing:border-box;width:44px!important;height:44px!important;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid #2E3A2B;border-radius:10px;cursor:pointer;color:#2E3A2B}
+.hdr-menu summary::-webkit-details-marker{display:none}
+.hdr-menu-panel{position:absolute;left:0;right:0;top:100%;background:#EDE7DB;border-bottom:1px solid #DDCCB7;padding:4px 20px 20px;display:flex;flex-direction:column;box-shadow:0 12px 24px rgba(46,58,43,0.12)}
+.hdr-menu-panel a{padding:14px 0;font-size:17px;font-weight:500;text-decoration:none;border-bottom:1px solid #DDCCB7}
+.mobile-cta{display:none}
+@media (max-width:760px){.hdr-nav,.hdr-cta,.hero-logo{display:none!important}.hdr-menu{display:block;align-self:center;height:44px}.hdr{padding:10px 20px!important;flex-wrap:nowrap!important}.hdr-logo{height:56px!important}.site-header{position:sticky;top:0;z-index:50}.mobile-cta{display:flex}body{padding-bottom:76px}}
 summary{cursor:pointer;font-weight:600;font-size:18px;padding:20px 0;color:#2E3A2B}
 </style>
 <style>html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}#track{transition:none!important}}@media (max-width:640px){h1{font-size:44px!important}}</style>
@@ -28,26 +35,37 @@ summary{cursor:pointer;font-weight:600;font-size:18px;padding:20px 0;color:#2E3A
 <body>
 <div style="font-family: Inter, sans-serif; color: #2E3A2B; background: #EDE7DB; width: 100%">
 
-<header style="background: #EDE7DB; border-bottom: 1px solid #DDCCB7">
-<div style="max-width: 1240px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="#" aria-label="Alvernaz Cleaning Services home" style="display: block"><img src="images/logo.png" alt="Alvernaz Cleaning Services" style="display: block; height: 84px; width: auto"></a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px; font-weight: 500">
+<header class="site-header" style="background: #EDE7DB; border-bottom: 1px solid #DDCCB7">
+<div class="hdr" style="max-width: 1240px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#" aria-label="Alvernaz Cleaning Services home" style="display: block"><img class="hdr-logo" src="images/logo.png" alt="Alvernaz Cleaning Services" style="display: block; height: 84px; width: auto"></a>
+<nav class="hdr-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px; font-weight: 500">
 <a href="#about" style="text-decoration: none">About us</a>
 <a href="#services" style="text-decoration: none">Services</a>
 <a href="#areas" style="text-decoration: none">Service areas</a>
 <a href="#quote" style="text-decoration: none">Contact</a>
 </nav>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+<div class="hdr-cta" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
 <a href="tel:+19804570228" style="font-weight: 600; text-decoration: none">(980) 457-0228</a>
 <a href="https://forms.gle/UzaAmxZnGtgBDByt8" target="_blank" rel="noopener" style="background: #2E3A2B; color: #EDE7DB; padding: 12px 22px; border-radius: 999px; font-weight: 600; text-decoration: none">Get a free quote</a>
 </div>
+<details class="hdr-menu">
+<summary aria-label="Menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+<div class="hdr-menu-panel">
+<a href="#about">About us</a>
+<a href="#services">Services</a>
+<a href="#areas">Service areas</a>
+<a href="#quote">Contact</a>
+<a href="tel:+19804570228">Call (980) 457-0228</a>
+<a href="sms:+19804570228">Text (980) 457-0228</a>
+</div>
+</details>
 </div>
 </header>
 
 <section style="background: #F6F3EC">
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
 <div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 24px">
-<img src="images/logo.png" alt="Alvernaz Cleaning Services logo" style="display: block; width: 320px; max-width: 100%; height: auto">
+<img class="hero-logo" src="images/logo.png" alt="Alvernaz Cleaning Services logo" style="display: block; width: 320px; max-width: 100%; height: auto">
 <h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 60px; line-height: 1.05; font-weight: 700">Home &amp; office cleaning in Charlotte, NC</h1>
 <p style="margin: 0; font-size: 19px; line-height: 1.6; max-width: 560px">Come home to a space that feels cared for. Alvernaz Cleaning Services delivers detailed residential and commercial cleaning, tailored to your home and your routine.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
@@ -133,7 +151,12 @@ summary{cursor:pointer;font-weight:600;font-size:18px;padding:20px 0;color:#2E3A
 </ul>
 </section>
 
-<section aria-label="Our work" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 88px; display: flex; flex-direction: column; gap: 24px">
+<section aria-label="Our work" style="max-width: 1240px; margin: 0 auto; padding: 24px 24px 88px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #6A6A53">Our work</p>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 42px; line-height: 1.1">Every detail, done right</h2>
+<p style="margin: 0; font-size: 16px; color: #4A5540">A closer look at the details we care about in every clean.</p>
+</div>
 <div style="overflow: hidden; border-radius: 16px">
 <div id="track" style="display: flex; gap: 20px; transition: transform 0.6s ease">
 <img src="images/work-01.jpg" alt="Polished stove knob after cleaning" loading="lazy" style="flex: 0 0 280px; width: 280px; height: 420px; object-fit: cover; border-radius: 16px; display: block">
@@ -194,7 +217,6 @@ summary{cursor:pointer;font-weight:600;font-size:18px;padding:20px 0;color:#2E3A
 </div>
 <div style="display: flex; align-items: center; justify-content: center; gap: 16px">
 <button type="button" id="prev" aria-label="Previous photo" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #2E3A2B; background: transparent; color: #2E3A2B; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-<div id="dots" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 360px"></div>
 <button type="button" id="next" aria-label="Next photo" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #2E3A2B; background: transparent; color: #2E3A2B; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
 </div>
 </section>
@@ -283,20 +305,25 @@ summary{cursor:pointer;font-weight:600;font-size:18px;padding:20px 0;color:#2E3A
 </div>
 <p style="margin: 0; padding: 0 24px 28px; text-align: center; font-size: 13px">© 2026 Alvernaz Cleaning Services. All rights reserved.</p>
 </footer>
+<div class="mobile-cta" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 12px 16px; background: #EDE7DB; border-top: 1px solid #DDCCB7; gap: 10px; align-items: center">
+<a href="https://forms.gle/UzaAmxZnGtgBDByt8" target="_blank" rel="noopener" style="flex: 1; background: #2E3A2B; color: #EDE7DB; padding: 14px; border-radius: 999px; font-weight: 600; font-size: 16px; text-align: center; text-decoration: none">Get a free quote</a>
+<a href="sms:+19804570228" aria-label="Text us" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid #2E3A2B; color: #2E3A2B; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></a>
+</div>
 
 </div>
 <script>
 (function(){
 var n=27, cur=0, timer=null;
-var track=document.getElementById('track'), dots=document.getElementById('dots');
+var track=document.getElementById('track');
 var mq=window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-for(var i=0;i<n;i++){(function(i){var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Show photo '+(i+1)+' of '+n);d.style.cssText='width:12px;height:12px;padding:0;border-radius:50%;border:1px solid #2E3A2B;cursor:pointer;background:transparent';d.onclick=function(){go(i);restart();};dots.appendChild(d);})(i);}
-function go(i){cur=((i%n)+n)%n;track.style.transform='translateX(-'+(cur*300)+'px)';for(var j=0;j<n;j++)dots.children[j].style.background=j===cur?'#2E3A2B':'transparent';}
+function go(i){cur=((i%n)+n)%n;track.style.transform='translateX(-'+(cur*300)+'px)';}
 function restart(){if(timer)clearInterval(timer);timer=null;if(mq&&mq.matches)return;timer=setInterval(function(){go(cur+1);},3500);}
 document.getElementById('prev').onclick=function(){go(cur-1);restart();};
 document.getElementById('next').onclick=function(){go(cur+1);restart();};
 if(mq&&mq.addEventListener)mq.addEventListener('change',restart);
 go(0);restart();
+var menu=document.querySelector('.hdr-menu');
+if(menu){menu.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(){menu.removeAttribute('open');});});}
 })();
 </script>
 </body>
